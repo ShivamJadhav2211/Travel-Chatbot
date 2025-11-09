@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Trip - Travel Buddy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --primary: #1abc9c;
+            --primary-dark: #16a085;
+            --secondary: #34495e;
+            --background: #f5f7fa;
+            --white: #ffffff;
+            --gray-light: #ecf0f1;
+            --gray-dark: #7f8c8d;
+            --shadow-light: rgba(0, 0, 0, 0.05);
+            --shadow-dark: rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--background);
+            color: var(--secondary);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px var(--shadow-light);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--secondary);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style-type: none;
+            align-items: center;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+
+        .booking-container {
+            max-width: 1200px;
+            margin: 120px auto 50px;
+            padding: 0 5%;
+        }
+
+        .booking-tabs {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .booking-tab {
+            padding: 15px 30px;
+            background: var(--white);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px var(--shadow-light);
+        }
+
+        .booking-tab.active {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .booking-form {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px var(--shadow-light);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--gray-light);
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1em;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .search-btn {
+            background: var(--primary);
+            color: var(--white);
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            width: 100%;
+            transition: background 0.3s ease;
+        }
+
+        .search-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .popular-destinations {
+            margin-top: 50px;
+        }
+
+        .popular-destinations h2 {
+            margin-bottom: 20px;
+        }
+
+        .destination-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .destination-card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px var(--shadow-light);
+            transition: transform 0.3s ease;
+        }
+
+        .destination-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .destination-image {
+            height: 150px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .destination-info {
+            padding: 15px;
+        }
+
+        .destination-info h3 {
+            margin-bottom: 5px;
+            color: var(--secondary);
+        }
+
+        .destination-info p {
+            color: var(--gray-dark);
+            font-size: 0.9em;
+        }
+
+        .price {
+            color: var(--primary);
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        footer {
+            background-color: var(--secondary);
+            color: white;
+            padding: 50px 5% 20px;
+            margin-top: 50px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h4 {
+            margin-bottom: 20px;
+            font-size: 1.2em;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h4::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--primary);
+        }
+
+        .footer-column ul {
+            list-style-type: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #4a6278;
+            font-size: 0.9em;
+            color: #bdc3c7;
+        }
+
+        @media (max-width: 768px) {
+            .booking-tabs {
+                flex-wrap: wrap;
+            }
+
+            .booking-tab {
+                width: 100%;
+                text-align: center;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .results-title {
+            color: var(--secondary);
+            font-size: 24px;
+            margin: 30px 0 20px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .results-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--primary);
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            padding: 20px 0;
+        }
+
+        .result-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid var(--gray-light);
+        }
+
+        .result-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .result-card h3 {
+            color: var(--secondary);
+            font-size: 20px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--gray-light);
+        }
+
+        .result-card p {
+            color: var(--gray-dark);
+            margin: 10px 0;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .result-card p i {
+            margin-right: 10px;
+            color: var(--primary);
+            width: 20px;
+        }
+
+        .result-card .price-tag {
+            background: var(--primary);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: inline-block;
+            margin: 15px 0;
+        }
+
+        .book-now-btn {
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">Travel Buddy<span>*</span></a>
+        <nav id="main-nav">
+            <ul>
+                <li><a href="tours.html">Our tours</a></li>
+                <li><a href="#">Booking</a></li>
+                <li><a href="calculator.html" id="calculator-btn"><i class="fas fa-calculator"></i> Budget Calculator</a></li>
+                <li><a href="about.html">About us</a></li>
+                <li><a href="login.html" id="login-btn"><i class="fas fa-user"></i> Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="booking-container">
+        <div class="booking-tabs">
+            <button class="booking-tab active" data-tab="flights">Flights</button>
+            <button class="booking-tab" data-tab="hotels">Hotels</button>
+            <button class="booking-tab" data-tab="packages">Holiday Packages</button>
+            <button class="booking-tab" data-tab="trains">Trains</button>
+        </div>
+
+        <!-- Flights Booking Form -->
+        <div class="booking-form" id="flights-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>From</label>
+                    <select id="flight-from" required>
+                        <option value="">Select City</option>
+                        <option value="Mumbai">Mumbai</option>
+                        <option value="Delhi">Delhi</option>
+                        <option value="Bangalore">Bangalore</option>
+                        <option value="Chennai">Chennai</option>
+                        <option value="Kolkata">Kolkata</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>To</label>
+                    <select id="flight-to" required>
+                        <option value="">Select City</option>
+                        <option value="Goa">Goa</option>
+                        <option value="Jaipur">Jaipur</option>
+                        <option value="Kerala">Kerala</option>
+                        <option value="Leh">Leh</option>
+                        <option value="Andaman">Andaman</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Departure</label>
+                    <input type="date" id="flight-departure" required>
+                </div>
+                <div class="form-group">
+                    <label>Return</label>
+                    <input type="date" id="flight-return" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Travelers</label>
+                    <select id="flight-travelers" required>
+                        <option value="1">1 Adult</option>
+                        <option value="2">2 Adults</option>
+                        <option value="3">2 Adults, 1 Child</option>
+                        <option value="4">2 Adults, 2 Children</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Class</label>
+                    <select id="flight-class" required>
+                        <option value="economy">Economy</option>
+                        <option value="premium">Premium Economy</option>
+                        <option value="business">Business</option>
+                        <option value="first">First Class</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="search-btn" onclick="searchFlights()">Search Flights</button>
+        </div>
+
+        <!-- Hotels Booking Form -->
+        <div class="booking-form" id="hotels-form" style="display: none;">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Destination</label>
+                    <select id="hotel-destination" required>
+                        <option value="">Select Destination</option>
+                        <option value="Goa">Goa</option>
+                        <option value="Jaipur">Jaipur</option>
+                        <option value="Kerala">Kerala</option>
+                        <option value="Leh">Leh</option>
+                        <option value="Andaman">Andaman</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Check-in</label>
+                    <input type="date" id="hotel-checkin" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Check-out</label>
+                    <input type="date" id="hotel-checkout" required>
+                </div>
+                <div class="form-group">
+                    <label>Guests</label>
+                    <select id="hotel-guests" required>
+                        <option value="1">1 Guest</option>
+                        <option value="2">2 Guests</option>
+                        <option value="3">3 Guests</option>
+                        <option value="4">4 Guests</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Room Type</label>
+                    <select id="hotel-room-type" required>
+                        <option value="standard">Standard</option>
+                        <option value="deluxe">Deluxe</option>
+                        <option value="suite">Suite</option>
+                        <option value="villa">Villa</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="search-btn" onclick="searchHotels()">Search Hotels</button>
+        </div>
+
+        <!-- Holiday Packages Form -->
+        <div class="booking-form" id="packages-form" style="display: none;">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Destination</label>
+                    <select id="package-destination" required>
+                        <option value="">Select Package</option>
+                        <option value="goa">Goa Beach Paradise</option>
+                        <option value="jaipur">Rajasthan Royal Experience</option>
+                        <option value="kerala">Kerala Backwaters Bliss</option>
+                        <option value="leh">Leh-Ladakh Adventure</option>
+                        <option value="andaman">Andaman Island Explorer</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Travel Date</label>
+                    <input type="date" id="package-date" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Number of Travelers</label>
+                    <select id="package-travelers" required>
+                        <option value="1">1 Person</option>
+                        <option value="2">2 People</option>
+                        <option value="3">3 People</option>
+                        <option value="4">4 People</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Package Type</label>
+                    <select id="package-type" required>
+                        <option value="standard">Standard</option>
+                        <option value="premium">Premium</option>
+                        <option value="luxury">Luxury</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="search-btn" onclick="searchPackages()">Search Packages</button>
+        </div>
+
+        <!-- Trains Booking Form -->
+        <div class="booking-form" id="trains-form" style="display: none;">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>From Station</label>
+                    <select id="train-from" required>
+                        <option value="">Select Station</option>
+                        <option value="Mumbai Central">Mumbai Central</option>
+                        <option value="New Delhi">New Delhi</option>
+                        <option value="Howrah">Howrah</option>
+                        <option value="Chennai Central">Chennai Central</option>
+                        <option value="Bangalore City">Bangalore City</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>To Station</label>
+                    <select id="train-to" required>
+                        <option value="">Select Station</option>
+                        <option value="Goa">Goa</option>
+                        <option value="Jaipur">Jaipur</option>
+                        <option value="Kerala">Kerala</option>
+                        <option value="Varanasi">Varanasi</option>
+                        <option value="Ooty">Ooty</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Journey Date</label>
+                    <input type="date" id="train-date" required>
+                </div>
+                <div class="form-group">
+                    <label>Class</label>
+                    <select id="train-class" required>
+                        <option value="sleeper">Sleeper Class</option>
+                        <option value="3ac">AC 3 Tier</option>
+                        <option value="2ac">AC 2 Tier</option>
+                        <option value="1ac">AC First Class</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Passengers</label>
+                    <select id="train-passengers" required>
+                        <option value="1">1 Passenger</option>
+                        <option value="2">2 Passengers</option>
+                        <option value="3">3 Passengers</option>
+                        <option value="4">4 Passengers</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="search-btn" onclick="searchTrains()">Search Trains</button>
+        </div>
+
+        <!-- Results Section -->
+        <div id="booking-results" style="display: none;">
+            <h2 class="results-title">Available Options</h2>
+            <div id="results-container" class="results-grid"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h4>About Us</h4>
+                <ul>
+                    <li><a href="#">Our Story</a></li>
+                    <li><a href="#">Team</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Destinations</h4>
+                <ul>
+                    <li><a href="#">Goa</a></li>
+                    <li><a href="#">Kerala</a></li>
+                    <li><a href="#">Rajasthan</a></li>
+                    <li><a href="#">Himalayas</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Safety Information</a></li>
+                    <li><a href="#">Cancellation Policy</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Follow Us</h4>
+                <ul>
+                    <li><a href="#"><i class="fab fa-facebook-f"></i> Facebook</a></li>
+                    <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                    <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                    <li><a href="#"><i class="fab fa-youtube"></i> YouTube</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 Travel Buddy. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="https://js.stripe.com/v3/"></script>
+    <script>
+        // Initialize Stripe with your publishable key
+        const stripe = Stripe('pk_test_your_publishable_key'); // Replace with your actual publishable key
+
+        // Tab switching functionality
+        const tabs = document.querySelectorAll('.booking-tab');
+        const forms = document.querySelectorAll('.booking-form');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const target = tab.dataset.tab;
+                
+                // Update tabs
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                // Show corresponding form
+                forms.forEach(form => {
+                    form.style.display = form.id === `${target}-form` ? 'block' : 'none';
+                });
+            });
+        });
+
+        // Flight search functionality
+        function searchFlights() {
+            const from = document.getElementById('flight-from').value;
+            const to = document.getElementById('flight-to').value;
+            const departure = document.getElementById('flight-departure').value;
+            const returnDate = document.getElementById('flight-return').value;
+            const travelers = document.getElementById('flight-travelers').value;
+            const classType = document.getElementById('flight-class').value;
+
+            if (!from || !to || !departure || !returnDate) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            const price = calculateFlightPrice(travelers, classType);
+
+            document.getElementById('booking-results').style.display = 'block';
+            const resultsContainer = document.getElementById('results-container');
+            resultsContainer.innerHTML = `
+                <div class="result-card">
+                    <h3><i class="fas fa-plane"></i> Flight Details</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> From: ${from}</p>
+                    <p><i class="fas fa-map-marker-alt"></i> To: ${to}</p>
+                    <p><i class="fas fa-calendar-alt"></i> Departure: ${departure}</p>
+                    <p><i class="fas fa-calendar-alt"></i> Return: ${returnDate}</p>
+                    <p><i class="fas fa-users"></i> Travelers: ${travelers}</p>
+                    <p><i class="fas fa-chair"></i> Class: ${classType}</p>
+                    <div class="price-tag">₹${price}</div>
+                    <button class="book-now-btn" onclick="proceedToPayment('flight')">Book Now</button>
+                </div>
+            `;
+        }
+
+        // Hotel search functionality
+        function searchHotels() {
+            const destination = document.getElementById('hotel-destination').value;
+            const checkin = document.getElementById('hotel-checkin').value;
+            const checkout = document.getElementById('hotel-checkout').value;
+            const guests = document.getElementById('hotel-guests').value;
+            const roomType = document.getElementById('hotel-room-type').value;
+
+            if (!destination || !checkin || !checkout) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            const price = calculateHotelPrice(guests, roomType);
+
+            document.getElementById('booking-results').style.display = 'block';
+            const resultsContainer = document.getElementById('results-container');
+            resultsContainer.innerHTML = `
+                <div class="result-card">
+                    <h3><i class="fas fa-hotel"></i> Hotel Details</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Destination: ${destination}</p>
+                    <p><i class="fas fa-calendar-check"></i> Check-in: ${checkin}</p>
+                    <p><i class="fas fa-calendar-check"></i> Check-out: ${checkout}</p>
+                    <p><i class="fas fa-users"></i> Guests: ${guests}</p>
+                    <p><i class="fas fa-bed"></i> Room Type: ${roomType}</p>
+                    <div class="price-tag">₹${price}</div>
+                    <button class="book-now-btn" onclick="proceedToPayment('hotel')">Book Now</button>
+                </div>
+            `;
+        }
+
+        // Package search functionality
+        function searchPackages() {
+            const destination = document.getElementById('package-destination').value;
+            const date = document.getElementById('package-date').value;
+            const travelers = document.getElementById('package-travelers').value;
+            const packageType = document.getElementById('package-type').value;
+
+            if (!destination || !date) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            const price = calculatePackagePrice(travelers, packageType);
+
+            document.getElementById('booking-results').style.display = 'block';
+            const resultsContainer = document.getElementById('results-container');
+            resultsContainer.innerHTML = `
+                <div class="result-card">
+                    <h3><i class="fas fa-suitcase"></i> Package Details</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Destination: ${destination}</p>
+                    <p><i class="fas fa-calendar-alt"></i> Travel Date: ${date}</p>
+                    <p><i class="fas fa-users"></i> Travelers: ${travelers}</p>
+                    <p><i class="fas fa-star"></i> Package Type: ${packageType}</p>
+                    <div class="price-tag">₹${price}</div>
+                    <button class="book-now-btn" onclick="proceedToPayment('package')">Book Now</button>
+                </div>
+            `;
+        }
+
+        // Train search functionality
+        function searchTrains() {
+            const from = document.getElementById('train-from').value;
+            const to = document.getElementById('train-to').value;
+            const date = document.getElementById('train-date').value;
+            const classType = document.getElementById('train-class').value;
+            const passengers = document.getElementById('train-passengers').value;
+
+            if (!from || !to || !date) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            const price = calculateTrainPrice(passengers, classType);
+
+            document.getElementById('booking-results').style.display = 'block';
+            const resultsContainer = document.getElementById('results-container');
+            resultsContainer.innerHTML = `
+                <div class="result-card">
+                    <h3><i class="fas fa-train"></i> Train Details</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> From: ${from}</p>
+                    <p><i class="fas fa-map-marker-alt"></i> To: ${to}</p>
+                    <p><i class="fas fa-calendar-alt"></i> Journey Date: ${date}</p>
+                    <p><i class="fas fa-chair"></i> Class: ${classType}</p>
+                    <p><i class="fas fa-users"></i> Passengers: ${passengers}</p>
+                    <div class="price-tag">₹${price}</div>
+                    <button class="book-now-btn" onclick="proceedToPayment('train')">Book Now</button>
+                </div>
+            `;
+        }
+
+        // Payment processing function
+        async function proceedToPayment(type) {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (!currentUser) {
+                alert('Please login to proceed with booking');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Calculate amount based on booking type
+            let amount = 0;
+            let description = '';
+
+            switch(type) {
+                case 'flight':
+                    const travelers = document.getElementById('flight-travelers').value;
+                    const classType = document.getElementById('flight-class').value;
+                    amount = calculateFlightPrice(travelers, classType);
+                    description = `Flight booking from ${document.getElementById('flight-from').value} to ${document.getElementById('flight-to').value}`;
+                    break;
+                case 'hotel':
+                    const guests = document.getElementById('hotel-guests').value;
+                    const roomType = document.getElementById('hotel-room-type').value;
+                    amount = calculateHotelPrice(guests, roomType);
+                    description = `Hotel booking in ${document.getElementById('hotel-destination').value}`;
+                    break;
+                case 'package':
+                    const packageTravelers = document.getElementById('package-travelers').value;
+                    const packageType = document.getElementById('package-type').value;
+                    amount = calculatePackagePrice(packageTravelers, packageType);
+                    description = `${document.getElementById('package-destination').value} package booking`;
+                    break;
+                case 'train':
+                    const trainPassengers = document.getElementById('train-passengers').value;
+                    const trainClass = document.getElementById('train-class').value;
+                    amount = calculateTrainPrice(trainPassengers, trainClass);
+                    description = `Train booking from ${document.getElementById('train-from').value} to ${document.getElementById('train-to').value}`;
+                    break;
+            }
+
+            // Create payment modal
+            const paymentModal = document.createElement('div');
+            paymentModal.className = 'payment-modal';
+            paymentModal.innerHTML = `
+                <div class="payment-content">
+                    <h2>Complete Your Payment</h2>
+                    <p>Amount to pay: ₹${amount}</p>
+                    <p>${description}</p>
+                    <form id="payment-form">
+                        <div class="form-group">
+                            <label>Card Number</label>
+                            <div id="card-element"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>Name on Card</label>
+                            <input type="text" id="card-name" required>
+                        </div>
+                        <button type="submit" class="pay-btn">Pay ₹${amount}</button>
+                    </form>
+                    <button class="close-btn" onclick="closePaymentModal()">×</button>
+                </div>
+            `;
+            document.body.appendChild(paymentModal);
+
+            // Initialize Stripe Elements
+            const elements = stripe.elements();
+            const cardElement = elements.create('card');
+            cardElement.mount('#card-element');
+
+            // Handle form submission
+            const form = document.getElementById('payment-form');
+            form.addEventListener('submit', async (event) => {
+                event.preventDefault();
+                const payButton = form.querySelector('button');
+                payButton.disabled = true;
+                payButton.textContent = 'Processing...';
+
+                try {
+                    const { paymentMethod, error } = await stripe.createPaymentMethod({
+                        type: 'card',
+                        card: cardElement,
+                        billing_details: {
+                            name: document.getElementById('card-name').value,
+                        },
+                    });
+
+                    if (error) {
+                        throw error;
+                    }
+
+                    // Here you would typically send the paymentMethod.id to your server
+                    // For demo purposes, we'll just show a success message
+                    alert('Payment successful! Your booking is confirmed.');
+                    closePaymentModal();
+                    // Redirect to booking confirmation page
+                    window.location.href = 'booking-confirmation.html';
+                } catch (error) {
+                    alert(error.message);
+                    payButton.disabled = false;
+                    payButton.textContent = `Pay ₹${amount}`;
+                }
+            });
+        }
+
+        function closePaymentModal() {
+            const modal = document.querySelector('.payment-modal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        // Price calculation functions
+        function calculateFlightPrice(travelers, classType) {
+            const basePrice = 5000;
+            const classMultiplier = {
+                'economy': 1,
+                'premium': 1.5,
+                'business': 2,
+                'first': 3
+            };
+            return basePrice * travelers * classMultiplier[classType];
+        }
+
+        function calculateHotelPrice(guests, roomType) {
+            const basePrice = 3000;
+            const roomMultiplier = {
+                'standard': 1,
+                'deluxe': 1.5,
+                'suite': 2,
+                'villa': 3
+            };
+            return basePrice * guests * roomMultiplier[roomType];
+        }
+
+        function calculatePackagePrice(travelers, packageType) {
+            const basePrice = 25000;
+            const packageMultiplier = {
+                'standard': 1,
+                'premium': 1.5,
+                'luxury': 2
+            };
+            return basePrice * travelers * packageMultiplier[packageType];
+        }
+
+        function calculateTrainPrice(passengers, classType) {
+            const basePrice = 2000;
+            const classMultiplier = {
+                'sleeper': 1,
+                '3ac': 1.5,
+                '2ac': 2,
+                '1ac': 3
+            };
+            return basePrice * passengers * classMultiplier[classType];
+        }
+
+        // Add CSS for payment modal
+        const paymentStyle = document.createElement('style');
+        paymentStyle.textContent = `
+            .payment-modal {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.5);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 1000;
+            }
+
+            .payment-content {
+                background: white;
+                padding: 30px;
+                border-radius: 10px;
+                width: 90%;
+                max-width: 500px;
+                position: relative;
+            }
+
+            .close-btn {
+                position: absolute;
+                top: 10px;
+                right: 10px;
+                background: none;
+                border: none;
+                font-size: 24px;
+                cursor: pointer;
+                color: var(--gray-dark);
+            }
+
+            #card-element {
+                padding: 12px;
+                border: 1px solid var(--gray-light);
+                border-radius: 8px;
+                margin-bottom: 20px;
+            }
+
+            .pay-btn {
+                background: var(--primary);
+                color: white;
+                border: none;
+                padding: 12px 24px;
+                border-radius: 5px;
+                cursor: pointer;
+                width: 100%;
+                font-weight: 600;
+                margin-top: 20px;
+            }
+
+            .pay-btn:hover {
+                background: var(--primary-dark);
+            }
+
+            .pay-btn:disabled {
+                background: var(--gray-dark);
+                cursor: not-allowed;
+            }
+        `;
+        document.head.appendChild(paymentStyle);
+
+        // Update the buttonStyle to remove destination-card related styles
+        const buttonStyle = document.createElement('style');
+        buttonStyle.textContent = `
+            .book-now-btn {
+                background: var(--primary);
+                color: white;
+                border: none;
+                padding: 12px 24px;
+                border-radius: 25px;
+                cursor: pointer;
+                font-weight: 600;
+                transition: all 0.3s ease;
+                box-shadow: 0 4px 15px rgba(26, 188, 156, 0.2);
+                display: inline-block;
+                text-align: center;
+                text-decoration: none;
+                margin-top: 15px;
+            }
+
+            .book-now-btn:hover {
+                background: var(--primary-dark);
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(26, 188, 156, 0.3);
+            }
+
+            .book-now-btn:active {
+                transform: translateY(0);
+                box-shadow: 0 4px 15px rgba(26, 188, 156, 0.2);
+            }
+        `;
+        document.head.appendChild(buttonStyle);
+    </script>
+</body>
+</html> 

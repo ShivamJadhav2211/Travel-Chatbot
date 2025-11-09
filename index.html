@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Island* - Explore Beautiful Destinations</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+    <link rel="stylesheet" href="chatbot.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --primary: #1abc9c;
+            --primary-dark: #16a085;
+            --secondary: #34495e;
+            --background: #f5f7fa;
+            --white: #ffffff;
+            --gray-light: #ecf0f1;
+            --gray-dark: #7f8c8d;
+            --shadow-light: rgba(0, 0, 0, 0.05);
+            --shadow-dark: rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--background);
+            color: var(--secondary);
+            line-height: 1.6;
+        }
+
+        /* Header styles */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px var(--shadow-light);
+            position: fixed;
+            width: 100%;
+            z-index: 100;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--secondary);
+            text-decoration: none;
+        }
+        
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style-type: none;
+            align-items: center;
+            gap: 20px;
+        }
+
+        nav ul li {
+            margin-left: 0;
+        }
+
+        nav ul li a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Hero section */
+        .hero {
+            height: 100vh;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('./images/bggg.AVIF');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 5%;
+            color: white;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 5em;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .hero p {
+            font-size: 1.3em;
+            margin-bottom: 30px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: white;
+            color: var(--secondary);
+            padding: 15px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            right: 40px;
+            background-color: rgba(255, 255, 255, 0.7);
+            color: var(--secondary);
+            padding: 15px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .scroll-indicator:hover {
+            background-color: white;
+        }
+
+        .scroll-text {
+            margin-bottom: 5px;
+            font-size: 0.8em;
+        }
+
+        .hero-controls {
+            position: absolute;
+            bottom: 40px;
+            left: 40px;
+            display: flex;
+        }
+
+        .control-button {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .control-button:hover {
+            background-color: white;
+        }
+
+        /* Main content */
+        .main-content {
+            padding: 100px 5%;
+        }
+
+        .destination-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .destination-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px var(--shadow-light);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .destination-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px var(--shadow-dark);
+        }
+
+        .destination-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .destination-info {
+            padding: 20px;
+        }
+
+        .destination-info h3 {
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+
+        .destination-info p {
+            margin-bottom: 15px;
+            color: var(--gray-dark);
+        }
+
+        .price {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 1.2em;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary);
+            color: white;
+            padding: 50px 5% 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h4 {
+            margin-bottom: 20px;
+            font-size: 1.2em;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h4::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--primary);
+        }
+
+        .footer-column ul {
+            list-style-type: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #4a6278;
+            font-size: 0.9em;
+            color: #bdc3c7;
+        }
+
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3em;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            nav ul li {
+                margin: 0;
+                width: 100%;
+            }
+
+            nav ul li a {
+                display: block;
+                padding: 12px 20px;
+            }
+
+            #calculator-btn, #login-btn {
+                width: 100%;
+                justify-content: center;
+                padding: 12px 20px;
+                margin: 5px 0;
+            }
+        }
+
+        .calculator-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .calculator-btn:hover {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .calculator-btn i {
+            font-size: 1.1rem;
+        }
+
+        #calculator-btn, #login-btn {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        #calculator-btn:hover, #login-btn:hover {
+            color: var(--primary);
+        }
+
+        #calculator-btn i, #login-btn i {
+            margin-right: 5px;
+        }
+
+        .chatbot-window {
+            display: none;
+            position: fixed;
+            bottom: 100px;
+            right: 40px;
+            width: 400px;
+            height: 550px;
+            background: #f4f8fa;
+            border-radius: 18px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 2000;
+        }
+
+        .chatbot-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 20px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            color: white;
+            border-top-left-radius: 18px;
+            border-top-right-radius: 18px;
+            font-weight: bold;
+            font-size: 1.3em;
+            letter-spacing: 1px;
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 18px 14px;
+            overflow-y: auto;
+            background: #f4f8fa;
+            font-size: 1.08em;
+            line-height: 1.7;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .funky-chatbot-msg {
+            max-width: 80%;
+            padding: 12px 18px;
+            border-radius: 18px;
+            margin-bottom: 2px;
+            word-break: break-word;
+            font-size: 1em;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .funky-chatbot-msg.bot {
+            background: #fff;
+            color: #222;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        .funky-chatbot-msg.user {
+            background: var(--primary);
+            color: #fff;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        .typing-indicator {
+            align-self: flex-start;
+            color: #888;
+            font-size: 0.95em;
+            padding: 0 18px 8px 18px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .typing-indicator span {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background: #bbb;
+            border-radius: 50%;
+            margin-right: 2px;
+            animation: blink 1.4s infinite both;
+        }
+        .typing-indicator span:nth-child(2) { animation-delay: .2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: .4s; }
+
+        @keyframes blink {
+            0%, 80%, 100% { opacity: 0.2; }
+            40% { opacity: 1; }
+        }
+
+        .chatbot-form {
+            display: flex;
+            padding: 16px 20px;
+            background: #fff;
+            border-bottom-left-radius: 18px;
+            border-bottom-right-radius: 18px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .chatbot-form input {
+            flex: 1;
+            padding: 12px 14px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            margin-right: 10px;
+            font-size: 1em;
+            outline: none;
+            transition: border 0.2s;
+        }
+
+        .chatbot-form input:focus {
+            border: 1.5px solid var(--primary);
+        }
+
+        .chatbot-form button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 22px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1em;
+            transition: background 0.2s;
+        }
+
+        .chatbot-form button:hover {
+            background: var(--primary-dark);
+        }
+    </style>
+</head>
+<body style="background: url('./images/home-bg.jpg') no-repeat center center fixed; background-size: cover;">
+    <header>
+        <a href="#" class="logo">
+            🕰️
+            Travel Buddy<span>*</span>
+        </a>
+        <nav id="main-nav">
+            <ul>
+                <li><a href="tours.html">Our tours</a></li>
+                <li><a href="booking.html">Booking</a></li>
+                <li><a href="calculator.html" id="calculator-btn"><i class="fas fa-calculator"></i> Budget Calculator</a></li>
+                <li><a href="about.html">About us</a></li>
+                <li><a href="login.html" id="login-btn"><i class="fas fa-user"></i> Login</a></li>
+            </ul>
+        </nav>
+        <div class="menu-toggle" id="menu-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Explore the sights of the Azores</h1>
+            <p>A place where nature and adventure unite</p>
+            <a href="booking.html" class="cta-button">Book now</a>
+        </div>
+        
+        <div class="scroll-indicator" id="scroll-down">
+            <span class="scroll-text">Scroll down</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <section class="main-content">
+        <h2>Popular Indian Destinations</h2>
+        <p>Discover the best places to visit in India</p>
+        <div class="destination-grid" id="destination-grid">
+            <!-- Destination cards will be generated by JavaScript -->
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h4>About Us</h4>
+                <ul>
+                    <li><a href="#">Our Story</a></li>
+                    <li><a href="#">Team</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Destinations</h4>
+                <ul>
+                    <li><a href="#">Goa</a></li>
+                    <li><a href="#">Kerala</a></li>
+                    <li><a href="#">Rajasthan</a></li>
+                    <li><a href="#">Himalayas</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Safety Information</a></li>
+                    <li><a href="#">Cancellation Policy</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Follow Us</h4>
+                <ul>
+                    <li><a href="#"><i class="fab fa-facebook-f"></i> Facebook</a></li>
+                    <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                    <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                    <li><a href="#"><i class="fab fa-youtube"></i> YouTube</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 Travel Buddy. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Floating Chatbot Button -->
+    <button id="funkyChatbotBtn" class="floating-btn" aria-label="Chat with TravelBot">
+      <i class="fas fa-comments"></i>
+    </button>
+    <span class="chatbot-tooltip">Chat with TravelBot</span>
+
+    <!-- Chatbot Window -->
+    <div id="funkyChatbotWindow" class="chatbot-window">
+        <div class="chatbot-header">
+            <h3>TravelBot</h3>
+            <button id="closeFunkyChatbot" class="close-btn">×</button>
+        </div>
+        <div id="funkyChatbotMessages" class="chatbot-messages"></div>
+        <form id="funkyChatbotForm" class="chatbot-form">
+            <input type="text" id="funkyChatbotInput" placeholder="Type your message..." required>
+            <button type="submit">Send</button>
+        </form>
+    </div>
+
+    <script src="chatbot.js"></script>
+
+    <script>
+        // Destination data
+        const destinations = {
+            "goa": {
+                image: "./images/Goa.jpg",
+                description: "India's tropical paradise with golden beaches, Portuguese architecture, and vibrant nightlife.",
+                hotels: ["Taj Exotica Resort & Spa (₹15k/night)", "The Leela Goa (₹12k/night)", "Vivanta Goa (₹8k/night)"],
+                activities: ["Explore Anjuna Flea Market", "Water sports at Baga Beach", "Visit Basilica of Bom Jesus"],
+                budget: "₹18k-₹25k for 3 nights"
+            },
+            "jaipur": {
+                image: "./images/Jaipur.webp",
+                description: "The Pink City renowned for its majestic forts, palaces, and vibrant bazaars.",
+                hotels: ["Rambagh Palace (₹20k/night)", "ITC Rajputana (₹10k/night)", "Umaid Bhawan (₹7k/night)"],
+                activities: ["Amber Fort elephant ride", "Hawa Mahal photo session", "Shopping at Johari Bazaar"],
+                budget: "₹15k-₹20k for 3 nights"
+            },
+            "kerala": {
+                image: "./images/kerela.jpeg",
+                description: "God's Own Country with serene backwaters, lush tea plantations, and Ayurvedic retreats.",
+                hotels: ["Kumarakom Lake Resort (₹18k/night)", "Taj Bekal Resort (₹15k/night)", "Spice Village (₹10k/night)"],
+                activities: ["Houseboat cruise in Alleppey", "Kathakali dance show", "Spice plantation tour"],
+                budget: "₹25k-₹35k for 5 nights"
+            },
+            "leh": {
+                image: "./images/Leh.webp",
+                description: "High-altitude desert landscape with breathtaking mountain vistas and Buddhist monasteries.",
+                hotels: ["The Grand Dragon (₹12k/night)", "Hotel Omasila (₹8k/night)", "Zostel Leh (₹2k/night)"],
+                activities: ["Pangong Lake camping", "Magnetic Hill visit", "Hemis Monastery tour"],
+                budget: "₹25k-₹35k for 5 nights"
+            },
+            "varanasi": {
+                image: "./images/varanasi.jpeg",
+                description: "Spiritual capital on the Ganges, famous for evening Aarti ceremonies and ancient temples.",
+                hotels: ["BrijRama Palace (₹15k/night)", "Taj Ganges (₹10k/night)", "Ganges View (₹5k/night)"],
+                activities: ["Morning boat ride on Ganges", "Evening Ganga Aarti ceremony", "Sarnath Buddhist site visit"],
+                budget: "₹10k-₹15k for 2 nights"
+            },
+            "andaman": {
+                image: "./images/andaman.jpg",
+                description: "Tropical archipelago with pristine beaches and world-class diving spots.",
+                hotels: ["Barefoot at Havelock (₹20k/night)", "SeaShell Neil (₹15k/night)", "Symphony Palms (₹8k/night)"],
+                activities: ["Scuba diving at Elephant Beach", "Cellular Jail light show", "Radhanagar Beach sunset"],
+                budget: "₹35k-₹50k for 5 nights"
+            },
+            "mumbai": {
+                image: "./images/mumbai.jpg",
+                description: "India's financial capital blending colonial architecture with modern skyscrapers.",
+                hotels: ["Taj Palace (₹25k/night)", "Trident Nariman Point (₹18k/night)", "The Oberoi (₹20k/night)"],
+                activities: ["Gateway of India photoshoot", "Marine Drive evening walk", "Dharavi slum tour"],
+                budget: "₹20k-₹30k for 3 nights"
+            },
+            "manali": {
+                image: "./images/manali.jpg",
+                description: "Mountain resort town ideal for adventure sports and snow activities.",
+                hotels: ["The Himalayan (₹10k/night)", "Snow Valley Resorts (₹8k/night)", "Solang Valley Resort (₹6k/night)"],
+                activities: ["Paragliding in Solang Valley", "Rohtang Pass day trip", "Hot spring bath at Vashisht"],
+                budget: "₹15k-₹20k for 3 nights"
+            },
+            "ooty": {
+                image: "./images/ooty.avif",
+                description: "Queen of Hill Stations with colonial charm and sprawling tea estates.",
+                hotels: ["Savoy Hotel (₹12k/night)", "Sterling Ooty (₹8k/night)", "Fortune Sullivan (₹6k/night)"],
+                activities: ["Toy Train ride", "Botanical Garden visit", "Pykara Lake boating"],
+                budget: "₹12k-₹18k for 3 nights"
+            },
+            "delhi": {
+                image: "./images/delhi.jpeg",
+                description: "Historic capital showcasing India's cultural heritage and modern development.",
+                hotels: ["The Imperial (₹30k/night)", "Taj Palace (₹25k/night)", "The Lalit (₹15k/night)"],
+                activities: ["Red Fort history tour", "Qutub Minar visit", "Chandni Chowk street food"],
+                budget: "₹15k-₹25k for 3 nights"
+            }
+        };
+
+        // Generate destination cards
+        const destinationGrid = document.getElementById('destination-grid');
+
+        Object.keys(destinations).forEach(key => {
+            const destination = destinations[key];
+            const card = document.createElement('div');
+            card.className = 'destination-card';
+            
+            card.innerHTML = `
+                <div class="destination-image" style="background-image: url('${destination.image}')"></div>
+                <div class="destination-info">
+                    <h3>${key.charAt(0).toUpperCase() + key.slice(1)}</h3>
+                    <p>${destination.description}</p>
+                    <div class="price">${destination.budget}</div>
+                </div>
+            `;
+            
+            destinationGrid.appendChild(card);
+        });
+
+        // Event Listeners
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            document.getElementById('main-nav').classList.toggle('active');
+        });
+
+        document.getElementById('scroll-down').addEventListener('click', function() {
+            window.scrollTo({
+                top: window.innerHeight,
+                behavior: 'smooth'
+            });
+        });
+
+        function addMessage(text, who) {
+            const div = document.createElement('div');
+            div.className = 'funky-chatbot-msg ' + who;
+            div.innerHTML = formatBotMessage(text);
+            messages.appendChild(div);
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        // Typing indicator
+        function showTypingIndicator() {
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'typing-indicator';
+            typingDiv.id = 'typing-indicator';
+            typingDiv.innerHTML = 'TravelBot is typing <span></span><span></span><span></span>';
+            messages.appendChild(typingDiv);
+            messages.scrollTop = messages.scrollHeight;
+        }
+        function removeTypingIndicator() {
+            const typingDiv = document.getElementById('typing-indicator');
+            if (typingDiv) typingDiv.remove();
+        }
+
+        // In your form submit handler, before calling fetchAIResponse:
+        showTypingIndicator();
+        // After getting the response or on error:
+        removeTypingIndicator();
+    </script>
+</body>
+</html>
